@@ -1,0 +1,413 @@
+/* Стили страницы: шапка, карточки, сердце, подвал и диалог. */
+
+/* Страница целиком. */
+.page {
+  min-inline-size: 320px; /* уже 320px не сжимается */
+  min-block-size: 100dvb; /* высота минимум в экран */
+  margin-top: 100px; /* отступ сверху до шапки */
+  color: #000; /* цвет текста */
+  font:
+    400 18px "Inter",
+    sans-serif; /* основной шрифт */
+  font-variation-settings: "wght" 400; /* обычная насыщенность */
+  background: var(--bd-image) center / cover fixed; /* фон из трёх слоёв */
+}
+
+/* Плашка шапки. */
+.header {
+  display: flex; /* строки друг под другом */
+  flex-direction: column; /* вертикально */
+  justify-content: center; /* центрируем по вертикали */
+  gap: 20px; /* расстояние между строками */
+  inline-size: clamp(min(100%, 375px), 50vw, 700px); /* ширина плашки */
+  block-size: 368px; /* высота плашки */
+  margin: auto; /* центрируем по горизонтали */
+  border: 2px solid #000; /* чёрная рамка */
+  font-family: "PressStart2P", sans-serif; /* пиксельный шрифт */
+  text-align: center; /* текст по центру */
+  background: #fff; /* белый фон */
+}
+
+/* Первая строка заголовка. */
+.header__title {
+  font-size: clamp(3.063rem, 2.71rem + 1.5vw, 4.063rem); /* крупный размер */
+  text-transform: uppercase; /* заглавные буквы */
+}
+
+/* Вторая строка заголовка. */
+.header__subtitle {
+  font-size: clamp(
+    0.875rem,
+    0.676rem + 0.85vw,
+    1.4375rem
+  ); /* размер растёт с экраном */
+  text-transform: uppercase; /* заглавные буквы */
+}
+
+/* Колонка карточек по центру. */
+.content {
+  inline-size: clamp(min(100%, 375px), 50vw, 696px); /* ширина колонки */
+  margin: auto; /* центрируем */
+}
+
+/* Список карточек. */
+.cards {
+  display: flex; /* карточки в колонку */
+  flex-direction: column; /* вертикально */
+  gap: 50px; /* расстояние между карточками */
+  margin-top: 100px; /* отступ от шапки */
+  overflow: hidden; /* обрезаем выходящее за карточки */
+}
+
+/* Карточка: сетка, чтобы подпись лежала поверх картинки без обёртки. */
+.card {
+  display: grid; /* строки: заголовок, картинка, абзацы, кнопки */
+  grid-template-columns: 1fr; /* одна колонка */
+  border: 2px solid #000; /* чёрная рамка */
+  background: #fff; /* белый фон */
+}
+
+/* Заголовок карточки. */
+.card__title {
+  padding: 3px 24px 3px 10px; /* отступы текста */
+  font-variation-settings: "wght" 700; /* жирная насыщенность */
+}
+
+/* Картинка карточки. */
+.card__image {
+  grid-row: 2; /* картинка во втором ряду сетки */
+  display: block; /* без отступа под картинкой */
+  inline-size: 100%; /* на всю ширину */
+  object-fit: cover; /* заполняем без искажений */
+  object-position: center; /* центр виден */
+}
+
+/* Подпись-тег поверх картинки. */
+.card__label {
+  grid-row: 2; /* та же ячейка, что у картинки */
+  grid-column: 1; /* та же колонка, что у картинки */
+  align-self: start; /* прижимаем к верху картинки */
+  justify-self: end; /* прижимаем к правому краю */
+  margin: 25px 25px 0 0; /* отступ от краёв картинки */
+  font-family: "PressStart2P", sans-serif; /* пиксельный шрифт */
+  font-size: 14px; /* мелкий размер */
+  text-transform: uppercase; /* заглавные буквы */
+  opacity: 0.5; /* полупрозрачность */
+  mix-blend-mode: hard-light; /* наложение на картинку */
+  text-shadow:
+    -1px 0 #fff,
+    0 1px #fff,
+    1px 0 #fff,
+    0 -1px #fff; /* белая обводка букв */
+}
+
+/* Настоящая обводка, если браузер её умеет. */
+@supports (text-stroke: 1px #fff) {
+  /* Обводка подписи настоящей обводкой текста */
+  .card__label {
+    text-shadow: none; /* убираем обводку тенями */
+    -webkit-text-stroke: 1px #fff; /* обводка для Webkit */
+    text-stroke: 1px #fff; /* обводка по стандарту */
+  }
+}
+
+/* Пятая карточка: чёрно-белая. */
+.card__image_grayscale {
+  filter: grayscale(50%); /* половина цвета */
+}
+
+/* Третья карточка: насыщенные цвета. */
+.card__image_saturate {
+  filter: saturate(300%); /* насыщенность втрое */
+}
+
+/* Четвёртая карточка: сдвиг оттенка. */
+.card__image_hue-rotate {
+  filter: hue-rotate(180deg); /* поворот оттенка */
+}
+
+/* Пятая карточка: инверсия. */
+.card__image_invert {
+  filter: invert(100%); /* инверсия цветов */
+}
+
+/* Шестая карточка: сепия. */
+.card__image_sepia {
+  filter: sepia(1); /* сепия на максимум */
+}
+
+/* Седьмая карточка: размытие. */
+.card__image_blur {
+  filter: blur(8px); /* размытие на 8px */
+}
+
+/* Восьмая карточка: сепия с поворотом. */
+.card__image_sepia-rotate {
+  filter: sepia(1) hue-rotate(90deg); /* сепия и сдвиг оттенка */
+}
+
+/* Абзацы карточки. */
+.card > p {
+  margin: 25px 25px 0; /* отступы от краёв карточки */
+}
+
+/* Второй и следующие абзацы. */
+.card > p + p {
+  margin-top: 27px; /* расстояние между абзацами */
+}
+
+/* Кнопки лайка внизу карточки. */
+.card__actions {
+  display: flex; /* кнопки в строку */
+  align-items: center; /* по центру по вертикали */
+  justify-content: end; /* прижимаем вправо */
+  gap: 12px; /* расстояние между кнопками */
+  margin: 25px 25px 25px 0; /* отступы от абзацев и краёв */
+}
+
+/* Кнопка с сердцем. */
+.card__icon-button {
+  padding-top: 9px; /* выравниваем сердце по кнопке Like */
+}
+
+/* Иконка сердца. */
+.like-icon {
+  inline-size: 27px; /* ширина */
+  block-size: 24px; /* высота */
+}
+
+/* Кнопки Like и «Ок»: общий вид. */
+.card__like-button,
+.dialog__button {
+  border: 2px solid #000; /* чёрная рамка */
+  font:
+    14px "PressStart2P",
+    sans-serif; /* пиксельный шрифт */
+}
+
+/* Кнопка Like. */
+.card__like-button {
+  padding: 12.5px 37px; /* отступы текста */
+}
+
+/* Подвал с кнопкой сохранения. */
+.save__card__actions {
+  inline-size: 335px; /* ширина блока */
+  block-size: 51px; /* высота блока */
+  margin: 52px auto 105px; /* отступы сверху и снизу, центрирование */
+  font-family: "PressStart2P", sans-serif; /* пиксельный шрифт */
+  font-size: 14px; /* мелкий размер */
+}
+
+/* Кнопка «Сохранить на память». */
+.save__button {
+  display: flex; /* иконка и текст в строку */
+  align-items: center; /* по центру по вертикали */
+  justify-content: center; /* по центру по горизонтали */
+  gap: 8px; /* расстояние между иконкой и текстом */
+  padding: 15px 21px 15px 19px; /* отступы текста */
+  border: 2px solid #000; /* чёрная рамка */
+  font: inherit; /* шрифт блока */
+  white-space: nowrap; /* текст в одну строку */
+  background: #fff; /* белый фон */
+}
+
+/* Большая дискета в диалоге. */
+.icon-floppy {
+  inline-size: 39px; /* ширина */
+  block-size: 39px; /* высота */
+}
+
+/* Открытый диалог. */
+.dialog[open] {
+  display: flex; /* содержимое в колонку */
+  flex-direction: column; /* вертикально */
+  gap: 30px; /* расстояние между блоками */
+  inline-size: clamp(min(100%, 341px), 50vw, 353px); /* ширина окна */
+  padding: 30px; /* отступы внутри */
+  overflow: hidden; /* обрезаем лишнее */
+}
+
+/* Затемнение под диалогом. */
+.dialog::backdrop {
+  background: rgb(0 0 0 / 75%); /* полупрозрачный чёрный */
+}
+
+/* Строка с дискетой и текстом. */
+.dialog__text {
+  display: flex; /* в строку */
+  align-items: center; /* по центру по вертикали */
+  justify-content: space-between; /* по краям */
+  gap: 20px; /* расстояние между иконкой и текстом */
+}
+
+/* Заголовок диалога. */
+.dialog__title {
+  font-family: "PressStart2P", sans-serif; /* пиксельный шрифт */
+  font-size: 14px; /* мелкий размер */
+  line-height: 1.5; /* полуторный интервал */
+  text-transform: uppercase; /* заглавные буквы */
+}
+
+/* Кнопка «Ок» в диалоге. */
+.dialog__button {
+  padding: 12.5px clamp(min(100%, 114.5px), 50vw, 132.5px); /* широкие отступы по бокам */
+}
+
+/* Кнопка с анимацией заливки. */
+.button {
+  position: relative; /* точка отсчёта для заливки */
+  display: flex; /* текст по центру */
+  align-items: center; /* по центру по вертикали */
+  justify-content: center; /* по центру по горизонтали */
+  min-inline-size: 80px; /* минимальная ширина */
+  padding: 8px 16px; /* отступы текста */
+  border: 2px solid #000; /* чёрная рамка */
+  font:
+    14px "PressStart2P",
+    sans-serif; /* пиксельный шрифт */
+  background: #fff; /* белый фон */
+  cursor: pointer; /* курсор-рука */
+  overflow: hidden; /* обрезаем заливку */
+  transition: border-color 0.3s ease; /* плавная смена рамки */
+}
+
+/* Чёрная заливка, выезжающая при наведении. */
+.button::before {
+  position: absolute; /* поверх фона */
+  inset: 0; /* растягиваем по кнопке */
+  z-index: 1; /* под текстом */
+  background: #000; /* чёрный цвет */
+  transform: scaleX(0); /* в покое сжата в линию */
+  transform-origin: left; /* растёт слева направо */
+  transition: transform 0.5s ease-in-out; /* плавный выезд */
+  content: ""; /* включаем псевдоэлемент */
+}
+
+/* Текст кнопки поверх заливки. */
+.button__text {
+  position: relative; /* над заливкой */
+  z-index: 2; /* выше чёрного слоя */
+  color: #fff; /* белый текст */
+  mix-blend-mode: difference; /* инверсия цвета на чёрном */
+}
+
+/* Наведение: заливка на всю кнопку. */
+.button:hover::before {
+  transform: scaleX(1); /* растягиваем */
+}
+
+/* Фокус на кнопке. */
+.button:focus {
+  outline: none; /* без стандартной рамки */
+  box-shadow: 2px 2px 0 #000; /* тень-сдвиг */
+  transition: box-shadow 0.3s ease; /* плавное появление */
+}
+
+/* Кнопка-обёртка сердца без фокуса мыши. */
+.card__icon-button:focus {
+  outline: none; /* убираем рамку */
+}
+
+/* Фокус с клавиатуры на кнопке-обёртке. */
+.card__icon-button:focus-visible {
+  outline: 2px solid #000; /* чёрная рамка */
+  transition: outline 0.3s ease; /* плавное появление */
+}
+
+/* Искры по умолчанию скрыты. */
+.like-icon .sparks {
+  opacity: 0; /* не видны */
+}
+
+/* Курсор над сердцем. */
+.like-icon:hover {
+  cursor: pointer; /* курсор-рука */
+}
+
+/* Контур сердца. */
+.like-icon .contour {
+  fill: var(--contour-color); /* чёрный контур */
+  transition: fill 0.1s linear; /* быстрая смена цвета */
+}
+
+/* Ядро сердца в покое. */
+.like-icon .core {
+  fill: transparent; /* прозрачное */
+  transition: fill 0.3s; /* плавно */
+}
+
+/* Тело сердца в покое. */
+.like-icon .main-body {
+  fill: transparent; /* прозрачное */
+  transition: fill 0.3s 0.05s; /* с задержкой */
+}
+
+/* Наведение: ядро темнеет. */
+.like-icon:hover .core {
+  fill: var(--contour-color); /* чёрная заливка */
+  transition-delay: 0s; /* сразу */
+}
+
+/* Наведение: тело темнеет. */
+.like-icon:hover .main-body {
+  fill: var(--contour-color); /* чёрная заливка */
+  transition-delay: 0.05s; /* с задержкой */
+}
+
+/* Возврат: ядро гаснет позже. */
+.like-icon:not(:hover) .core {
+  transition-delay: 0.03s; /* задержка */
+}
+
+/* Возврат: тело гаснет сразу. */
+.like-icon:not(:hover) .main-body {
+  transition-delay: 0s; /* без задержки */
+}
+
+/* Нажатие: ядро краснеет. */
+.like-icon:active .core {
+  fill: var(--animation-fill-color); /* красная заливка */
+  transition-delay: 0s; /* сразу */
+}
+
+/* Нажатие: тело краснеет. */
+.like-icon:active .main-body {
+  fill: var(--animation-fill-color); /* красная заливка */
+  transition-delay: 0.05s; /* с задержкой */
+}
+
+/* Лайк: ядро красное. */
+.like-icon.is-liked .core {
+  fill: var(--animation-fill-color); /* красная заливка */
+  transition: fill 0.3s 0s; /* плавно и сразу */
+}
+
+/* Лайк: тело красное. */
+.like-icon.is-liked .main-body {
+  fill: var(--animation-fill-color); /* красная заливка */
+  transition: fill 0.3s 0.05s; /* плавно с задержкой */
+}
+
+/* Лайк: контур красный. */
+.like-icon.is-liked .contour {
+  fill: var(--animation-fill-color); /* красный контур */
+  transition: fill 0.3s 0.06s; /* плавно, позже всех */
+}
+
+/* Лайк: сердце пульсирует. */
+.like-icon.is-liked .heart {
+  transform-origin: center; /* от центра */
+  animation: scale 0.3s 0.1s ease-in; /* анимация увеличения */
+}
+
+/* Лайк: искры появляются. */
+.like-icon.is-liked .sparks {
+  animation: sparks 0.3s 0.3s ease-in; /* анимация искр */
+}
+
+/* Лайк снят: контур снова чёрный. */
+.like-icon:not(.is-liked) .contour {
+  fill: var(--contour-color); /* чёрный контур */
+  transition: fill 0.1s linear; /* быстрый возврат */
+}

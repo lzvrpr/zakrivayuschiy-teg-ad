@@ -1,0 +1,563 @@
+<!doctype html>
+<!-- Объявляем документ как HTML5, иначе браузер включит режим совместимости -->
+<html lang="ru">
+  <!-- lang="ru" сообщает, что весь текст на странице на русском -->
+  <head>
+    <!-- Служебная часть: кодировка, масштаб, стили и скрипт -->
+    <meta charset="UTF-8" />
+    <!-- UTF-8, чтобы русский текст читался, а не превращался в набор символов -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Страница подстраивается под ширину экрана телефона -->
+    <title>Закрывающий тег</title>
+    <!-- Название вкладки браузера -->
+    <link rel="icon" href="./svg/favicon.svg" type="image/x-icon" />
+    <!-- Иконка сайта -->
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <!-- Сначала подключаем шрифты -->
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <!-- Затем переменные: цвета сердца и фон страницы -->
+    <link rel="stylesheet" href="./styles/globals.css" />
+    <!-- Сброс браузерных отступов -->
+    <link rel="stylesheet" href="./styles/style.css" />
+    <!-- Основные стили страницы -->
+    <link rel="stylesheet" href="./styles/animations.css" />
+    <!-- Анимации сердца и искр -->
+  </head>
+
+  <body class="page">
+    <!-- Шапка — тег header, внутри два заголовка: h1 и h2 -->
+    <header class="header">
+      <!-- Первая строка — тег h1 с текстом </HTML> -->
+      <h1 class="header__title">&lt;/HTML&gt;</h1>
+      <!-- Вторая строка — тег h2, название проекта -->
+      <h2 class="header__subtitle">закрывающий тег</h2>
+    </header>
+    <!-- Основной контент — тег main, внутри колонка карточек -->
+    <main class="content">
+      <!-- Колонка карточек — тег div, карточки внутри — теги article -->
+      <div class="cards">
+        <!-- Карточка 1: Фритрек и нулевой спринт: Подготовка к работе -->
+        <article class="card">
+          <h3 class="card__title">
+            Фритрек и нулевой спринт: Подготовка к работе
+          </h3>
+          <!-- Картинка — тег img, лежит прямо в article, без обёртки -->
+          <img src="./images/bus.png" class="card__image" alt="Автобус" />
+          <!-- Подпись — тег label, стоит в той же ячейке грида, что и картинка -->
+          <label class="card__label">&lt;/HTML&gt;</label>
+          <p>
+            Это было самое начало пути. На этом этапе важно было проникнуться
+            основами и настроиться на учёбу. И, возможно, подумать, как новые
+            знания могут повлиять на ваше будущее.
+          </p>
+          <p>Место для ваших воспоминаний о начале обучения.</p>
+          <!-- Обёртка div для двух кнопок в строку -->
+          <div class="card__actions">
+            <!-- Кнопка с сердцем — тег button, внутри svg с контуром, ядром и телом -->
+            <button class="card__icon-button" type="button">
+              <svg
+                class="like-icon"
+                width="39"
+                height="36"
+                viewBox="0 0 39 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g class="heart">
+                  <path
+                    class="contour"
+                    d="M12 6H9V9H12V6ZM15 6H12V9H15V6ZM9 9H6V12H9V9ZM9 12H6V15H9V12ZM9 15H6V18H9V15ZM18 6H15V9H18V6ZM12 18H9V21H12V18ZM15 21H12V24H15V21ZM18 24H15V27H18V24ZM27 6H30V9H27V6ZM24 6H27V9H24V6ZM30 9H33V12H30V9ZM30 12H33V15H30V12ZM30 15H33V18H30V15ZM21 6H24V9H21V6ZM27 18H30V21H27V18ZM24 21H27V24H24V21ZM21 24H24V27H21V24ZM21 27H18V30H21V27ZM21 9H18V12H21V9Z"
+                    fill="var(--contour-color)"
+                  />
+                  <path
+                    class="core"
+                    d="M12 9H9V12H12V9ZM15 12H12V15H15V12ZM18 9H15V12H18V9ZM12 15H9V18H12V15ZM15 15H12V18H15V15ZM15 18H12V21H15V18ZM18 12H15V15H18V12ZM18 21H15V24H18V21ZM18 18H15V21H18V18ZM27 9H30V12H27V9ZM24 9H27V12H24V9ZM27 12H30V15H27V12ZM24 12H27V15H24V12ZM21 9H24V12H21V9ZM27 15H30V18H27V15ZM24 15H27V18H24V15ZM24 18H27V21H24V18ZM21 12H24V15H21V12ZM21 21H24V24H21V21ZM21 18H24V21H21V18ZM21 21H18V24H21V21ZM21 24H18V27H21V24Z"
+                    fill="none"
+                  />
+                  <path
+                    class="main-body"
+                    d="M18 15H15V18H18V15ZM21 15H24V18H21V15ZM21 15H18V18H21V15ZM21 12H18V15H21V12ZM21 18H18V21H21V18Z"
+                    fill="none"
+                  />
+                </g>
+                <path
+                  class="sparks"
+                  d="M36 13H39V16H36V13ZM27 27H30V30H27V27ZM18 33H21V36H18V33ZM9 27H12V30H9V27ZM24 0H27V3H24V0ZM33 3H36V6H33V3ZM3 3H6V6H3V3ZM12 0H15V3H12V0ZM0 13H3V16H0V13Z"
+                  fill="var(--animation-fill-color)"
+                />
+              </svg>
+            </button>
+            <!-- Кнопка Like — тег button, текст завёрнут в span для анимации заливки -->
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </article>
+        <!-- Карточка 2: 1 спринт: Я — чистый лист -->
+        <article class="card">
+          <h3 class="card__title">1 спринт: Я — чистый лист</h3>
+          <!-- Картинка — тег img, лежит прямо в article, без обёртки -->
+          <img
+            src="./images/bus.png"
+            class="card__image card__image_grayscale"
+            alt="Автобус"
+          />
+          <!-- Подпись — тег label, стоит в той же ячейке грида, что и картинка -->
+          <label class="card__label">&lt;/HTML&gt;</label>
+          <p>
+            На первых этапах мы работали со страхами и сомнениями, которые часто
+            испытывают новички. Один из них — страх перед чистым листом. Это,
+            конечно же, намного сложнее, чем боязнь куска бумаги. Часто за этим
+            ощущением скрываются более глубокие вопросы: с чего начать? а вдруг
+            будет слишком сложно? что, если я не справлюсь?
+          </p>
+          <p>Место для ваших воспоминаний о начале первого спринта.</p>
+          <!-- Обёртка div для двух кнопок в строку -->
+          <div class="card__actions">
+            <!-- Кнопка с сердцем — тег button, внутри svg с контуром, ядром и телом -->
+            <button class="card__icon-button" type="button">
+              <svg
+                class="like-icon"
+                width="39"
+                height="36"
+                viewBox="0 0 39 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g class="heart">
+                  <path
+                    class="contour"
+                    d="M12 6H9V9H12V6ZM15 6H12V9H15V6ZM9 9H6V12H9V9ZM9 12H6V15H9V12ZM9 15H6V18H9V15ZM18 6H15V9H18V6ZM12 18H9V21H12V18ZM15 21H12V24H15V21ZM18 24H15V27H18V24ZM27 6H30V9H27V6ZM24 6H27V9H24V6ZM30 9H33V12H30V9ZM30 12H33V15H30V12ZM30 15H33V18H30V15ZM21 6H24V9H21V6ZM27 18H30V21H27V18ZM24 21H27V24H24V21ZM21 24H24V27H21V24ZM21 27H18V30H21V27ZM21 9H18V12H21V9Z"
+                    fill="var(--contour-color)"
+                  />
+                  <path
+                    class="core"
+                    d="M12 9H9V12H12V9ZM15 12H12V15H15V12ZM18 9H15V12H18V9ZM12 15H9V18H12V15ZM15 15H12V18H15V15ZM15 18H12V21H15V18ZM18 12H15V15H18V12ZM18 21H15V24H18V21ZM18 18H15V21H18V18ZM27 9H30V12H27V9ZM24 9H27V12H24V9ZM27 12H30V15H27V12ZM24 12H27V15H24V12ZM21 9H24V12H21V9ZM27 15H30V18H27V15ZM24 15H27V18H24V15ZM24 18H27V21H24V18ZM21 12H24V15H21V12ZM21 21H24V24H21V21ZM21 18H24V21H21V18ZM21 21H18V24H21V21ZM21 24H18V27H21V24Z"
+                    fill="none"
+                  />
+                  <path
+                    class="main-body"
+                    d="M18 15H15V18H18V15ZM21 15H24V18H21V15ZM21 15H18V18H21V15ZM21 12H18V15H21V12ZM21 18H18V21H21V18Z"
+                    fill="none"
+                  />
+                </g>
+                <path
+                  class="sparks"
+                  d="M36 13H39V16H36V13ZM27 27H30V30H27V27ZM18 33H21V36H18V33ZM9 27H12V30H9V27ZM24 0H27V3H24V0ZM33 3H36V6H33V3ZM3 3H6V6H3V3ZM12 0H15V3H12V0ZM0 13H3V16H0V13Z"
+                  fill="var(--animation-fill-color)"
+                />
+              </svg>
+            </button>
+            <!-- Кнопка Like — тег button, текст завёрнут в span для анимации заливки -->
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </article>
+        <!-- Карточка 3: 1 спринт: А если не получится? -->
+        <article class="card">
+          <h3 class="card__title">1 спринт: А если не получится?</h3>
+          <!-- Картинка — тег img, лежит прямо в article, без обёртки -->
+          <img
+            src="./images/bus.png"
+            class="card__image card__image_saturate"
+            alt="Автобус"
+          />
+          <!-- Подпись — тег label, стоит в той же ячейке грида, что и картинка -->
+          <label class="card__label">&lt;css&gt;</label>
+          <p>
+            Первый проект — позади! Но это всё ещё самое начало пути. Радость
+            могла быстро померкнуть и смениться ожиданием провала. Или вы,
+            наоборот, могли вдохновиться успехами и поверить в себя.
+          </p>
+          <p>Место для ваших воспоминаний об окончании первого спринта.</p>
+          <!-- Обёртка div для двух кнопок в строку -->
+          <div class="card__actions">
+            <!-- Кнопка с сердцем — тег button, внутри svg с контуром, ядром и телом -->
+            <button class="card__icon-button" type="button">
+              <svg
+                class="like-icon"
+                width="39"
+                height="36"
+                viewBox="0 0 39 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g class="heart">
+                  <path
+                    class="contour"
+                    d="M12 6H9V9H12V6ZM15 6H12V9H15V6ZM9 9H6V12H9V9ZM9 12H6V15H9V12ZM9 15H6V18H9V15ZM18 6H15V9H18V6ZM12 18H9V21H12V18ZM15 21H12V24H15V21ZM18 24H15V27H18V24ZM27 6H30V9H27V6ZM24 6H27V9H24V6ZM30 9H33V12H30V9ZM30 12H33V15H30V12ZM30 15H33V18H30V15ZM21 6H24V9H21V6ZM27 18H30V21H27V18ZM24 21H27V24H24V21ZM21 24H24V27H21V24ZM21 27H18V30H21V27ZM21 9H18V12H21V9Z"
+                    fill="var(--contour-color)"
+                  />
+                  <path
+                    class="core"
+                    d="M12 9H9V12H12V9ZM15 12H12V15H15V12ZM18 9H15V12H18V9ZM12 15H9V18H12V15ZM15 15H12V18H15V15ZM15 18H12V21H15V18ZM18 12H15V15H18V12ZM18 21H15V24H18V21ZM18 18H15V21H18V18ZM27 9H30V12H27V9ZM24 9H27V12H24V9ZM27 12H30V15H27V12ZM24 12H27V15H24V12ZM21 9H24V12H21V9ZM27 15H30V18H27V15ZM24 15H27V18H24V15ZM24 18H27V21H24V18ZM21 12H24V15H21V12ZM21 21H24V24H21V21ZM21 18H24V21H21V18ZM21 21H18V24H21V21ZM21 24H18V27H21V24Z"
+                    fill="none"
+                  />
+                  <path
+                    class="main-body"
+                    d="M18 15H15V18H18V15ZM21 15H24V18H21V15ZM21 15H18V18H21V15ZM21 12H18V15H21V12ZM21 18H18V21H21V18Z"
+                    fill="none"
+                  />
+                </g>
+                <path
+                  class="sparks"
+                  d="M36 13H39V16H36V13ZM27 27H30V30H27V27ZM18 33H21V36H18V33ZM9 27H12V30H9V27ZM24 0H27V3H24V0ZM33 3H36V6H33V3ZM3 3H6V6H3V3ZM12 0H15V3H12V0ZM0 13H3V16H0V13Z"
+                  fill="var(--animation-fill-color)"
+                />
+              </svg>
+            </button>
+            <!-- Кнопка Like — тег button, текст завёрнут в span для анимации заливки -->
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </article>
+        <!-- Карточка 4: 2 спринт: Погоня за идеалом -->
+        <article class="card">
+          <h3 class="card__title">2 спринт: Погоня за идеалом</h3>
+          <!-- Картинка — тег img, лежит прямо в article, без обёртки -->
+          <img
+            src="./images/bus.png"
+            class="card__image card__image_hue-rotate"
+            alt="Автобус"
+          />
+          <!-- Подпись — тег label, стоит в той же ячейке грида, что и картинка -->
+          <label class="card__label">&lt;desigions&gt;</label>
+          <p>
+            На этом этапе вы уже достаточно разбирались в основах вёрстки, чтобы
+            понять, как много ещё впереди. Вы могли попытаться погнаться за
+            идеалом и понять, что он недостижим. А, может, вы вовсе и не
+            подвержены перфекционизму и вместо того, чтобы сделать идеально,
+            старались просто сделать.
+          </p>
+          <p>Место для ваших воспоминаний о начале второго спринта.</p>
+          <!-- Обёртка div для двух кнопок в строку -->
+          <div class="card__actions">
+            <!-- Кнопка с сердцем — тег button, внутри svg с контуром, ядром и телом -->
+            <button class="card__icon-button" type="button">
+              <svg
+                class="like-icon"
+                width="39"
+                height="36"
+                viewBox="0 0 39 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g class="heart">
+                  <path
+                    class="contour"
+                    d="M12 6H9V9H12V6ZM15 6H12V9H15V6ZM9 9H6V12H9V9ZM9 12H6V15H9V12ZM9 15H6V18H9V15ZM18 6H15V9H18V6ZM12 18H9V21H12V18ZM15 21H12V24H15V21ZM18 24H15V27H18V24ZM27 6H30V9H27V6ZM24 6H27V9H24V6ZM30 9H33V12H30V9ZM30 12H33V15H30V12ZM30 15H33V18H30V15ZM21 6H24V9H21V6ZM27 18H30V21H27V18ZM24 21H27V24H24V21ZM21 24H24V27H21V24ZM21 27H18V30H21V27ZM21 9H18V12H21V9Z"
+                    fill="var(--contour-color)"
+                  />
+                  <path
+                    class="core"
+                    d="M12 9H9V12H12V9ZM15 12H12V15H15V12ZM18 9H15V12H18V9ZM12 15H9V18H12V15ZM15 15H12V18H15V15ZM15 18H12V21H15V18ZM18 12H15V15H18V12ZM18 21H15V24H18V21ZM18 18H15V21H18V18ZM27 9H30V12H27V9ZM24 9H27V12H24V9ZM27 12H30V15H27V12ZM24 12H27V15H24V12ZM21 9H24V12H21V9ZM27 15H30V18H27V15ZM24 15H27V18H24V15ZM24 18H27V21H24V18ZM21 12H24V15H21V12ZM21 21H24V24H21V21ZM21 18H24V21H21V18ZM21 21H18V24H21V21ZM21 24H18V27H21V24Z"
+                    fill="none"
+                  />
+                  <path
+                    class="main-body"
+                    d="M18 15H15V18H18V15ZM21 15H24V18H21V15ZM21 15H18V18H21V15ZM21 12H18V15H21V12ZM21 18H18V21H21V18Z"
+                    fill="none"
+                  />
+                </g>
+                <path
+                  class="sparks"
+                  d="M36 13H39V16H36V13ZM27 27H30V30H27V27ZM18 33H21V36H18V33ZM9 27H12V30H9V27ZM24 0H27V3H24V0ZM33 3H36V6H33V3ZM3 3H6V6H3V3ZM12 0H15V3H12V0ZM0 13H3V16H0V13Z"
+                  fill="var(--animation-fill-color)"
+                />
+              </svg>
+            </button>
+            <!-- Кнопка Like — тег button, текст завёрнут в span для анимации заливки -->
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </article>
+        <!-- Карточка 5: 2 спринт: О тех, кто рядом -->
+        <article class="card">
+          <h3 class="card__title">2 спринт: О тех, кто рядом</h3>
+          <!-- Картинка — тег img, лежит прямо в article, без обёртки -->
+          <img
+            src="./images/bus.png"
+            class="card__image card__image_invert"
+            alt="Автобус"
+          />
+          <!-- Подпись — тег label, стоит в той же ячейке грида, что и картинка -->
+          <label class="card__label">care</label>
+          <p>
+            Всё это время вы были не одиноки (хотя, возможно, иногда и
+            чувствовали, что одни против целого мира). Вас окружали
+            одногруппники, команда сопровождения и просто близкие люди, которым
+            можно пожаловаться, если очередной макет просто так не поддавался.
+            Осваивать что-то новое легче, когда рядом есть единомышленники, не
+            правда ли?
+          </p>
+          <p>Место для ваших воспоминаний об окончании второго спринта.</p>
+          <!-- Обёртка div для двух кнопок в строку -->
+          <div class="card__actions">
+            <!-- Кнопка с сердцем — тег button, внутри svg с контуром, ядром и телом -->
+            <button class="card__icon-button" type="button">
+              <svg
+                class="like-icon"
+                width="39"
+                height="36"
+                viewBox="0 0 39 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g class="heart">
+                  <path
+                    class="contour"
+                    d="M12 6H9V9H12V6ZM15 6H12V9H15V6ZM9 9H6V12H9V9ZM9 12H6V15H9V12ZM9 15H6V18H9V15ZM18 6H15V9H18V6ZM12 18H9V21H12V18ZM15 21H12V24H15V21ZM18 24H15V27H18V24ZM27 6H30V9H27V6ZM24 6H27V9H24V6ZM30 9H33V12H30V9ZM30 12H33V15H30V12ZM30 15H33V18H30V15ZM21 6H24V9H21V6ZM27 18H30V21H27V18ZM24 21H27V24H24V21ZM21 24H24V27H21V24ZM21 27H18V30H21V27ZM21 9H18V12H21V9Z"
+                    fill="var(--contour-color)"
+                  />
+                  <path
+                    class="core"
+                    d="M12 9H9V12H12V9ZM15 12H12V15H15V12ZM18 9H15V12H18V9ZM12 15H9V18H12V15ZM15 15H12V18H15V15ZM15 18H12V21H15V18ZM18 12H15V15H18V12ZM18 21H15V24H18V21ZM18 18H15V21H18V18ZM27 9H30V12H27V9ZM24 9H27V12H24V9ZM27 12H30V15H27V12ZM24 12H27V15H24V12ZM21 9H24V12H21V9ZM27 15H30V18H27V15ZM24 15H27V18H24V15ZM24 18H27V21H24V18ZM21 12H24V15H21V12ZM21 21H24V24H21V21ZM21 18H24V21H21V18ZM21 21H18V24H21V21ZM21 24H18V27H21V24Z"
+                    fill="none"
+                  />
+                  <path
+                    class="main-body"
+                    d="M18 15H15V18H18V15ZM21 15H24V18H21V15ZM21 15H18V18H21V15ZM21 12H18V15H21V12ZM21 18H18V21H21V18Z"
+                    fill="none"
+                  />
+                </g>
+                <path
+                  class="sparks"
+                  d="M36 13H39V16H36V13ZM27 27H30V30H27V27ZM18 33H21V36H18V33ZM9 27H12V30H9V27ZM24 0H27V3H24V0ZM33 3H36V6H33V3ZM3 3H6V6H3V3ZM12 0H15V3H12V0ZM0 13H3V16H0V13Z"
+                  fill="var(--animation-fill-color)"
+                />
+              </svg>
+            </button>
+            <!-- Кнопка Like — тег button, текст завёрнут в span для анимации заливки -->
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </article>
+        <!-- Карточка 6: 3 спринт: Обходные стратегии -->
+        <article class="card">
+          <h3 class="card__title">3 спринт: Обходные стратегии</h3>
+          <!-- Картинка — тег img, лежит прямо в article, без обёртки -->
+          <img
+            src="./images/bus.png"
+            class="card__image card__image_sepia"
+            alt="Автобус"
+          />
+          <!-- Подпись — тег label, стоит в той же ячейке грида, что и картинка -->
+          <label class="card__label">&lt;support&gt;</label>
+          <p>
+            На этом курсе вы постоянно решали разные задачи. В какой-то момент
+            вам могло показаться, что решения просто иссякли. Значит, пришло
+            время посмотреть на задачу под другим углом.
+          </p>
+          <p>Место для ваших воспоминаний о начале третьего спринта.</p>
+          <!-- Обёртка div для двух кнопок в строку -->
+          <div class="card__actions">
+            <!-- Кнопка с сердцем — тег button, внутри svg с контуром, ядром и телом -->
+            <button class="card__icon-button" type="button">
+              <svg
+                class="like-icon"
+                width="39"
+                height="36"
+                viewBox="0 0 39 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g class="heart">
+                  <path
+                    class="contour"
+                    d="M12 6H9V9H12V6ZM15 6H12V9H15V6ZM9 9H6V12H9V9ZM9 12H6V15H9V12ZM9 15H6V18H9V15ZM18 6H15V9H18V6ZM12 18H9V21H12V18ZM15 21H12V24H15V21ZM18 24H15V27H18V24ZM27 6H30V9H27V6ZM24 6H27V9H24V6ZM30 9H33V12H30V9ZM30 12H33V15H30V12ZM30 15H33V18H30V15ZM21 6H24V9H21V6ZM27 18H30V21H27V18ZM24 21H27V24H24V21ZM21 24H24V27H21V24ZM21 27H18V30H21V27ZM21 9H18V12H21V9Z"
+                    fill="var(--contour-color)"
+                  />
+                  <path
+                    class="core"
+                    d="M12 9H9V12H12V9ZM15 12H12V15H15V12ZM18 9H15V12H18V9ZM12 15H9V18H12V15ZM15 15H12V18H15V15ZM15 18H12V21H15V18ZM18 12H15V15H18V12ZM18 21H15V24H18V21ZM18 18H15V21H18V18ZM27 9H30V12H27V9ZM24 9H27V12H24V9ZM27 12H30V15H27V12ZM24 12H27V15H24V12ZM21 9H24V12H21V9ZM27 15H30V18H27V15ZM24 15H27V18H24V15ZM24 18H27V21H24V18ZM21 12H24V15H21V12ZM21 21H24V24H21V21ZM21 18H24V21H21V18ZM21 21H18V24H21V21ZM21 24H18V27H21V24Z"
+                    fill="none"
+                  />
+                  <path
+                    class="main-body"
+                    d="M18 15H15V18H18V15ZM21 15H24V18H21V15ZM21 15H18V18H21V15ZM21 12H18V15H21V12ZM21 18H18V21H21V18Z"
+                    fill="none"
+                  />
+                </g>
+                <path
+                  class="sparks"
+                  d="M36 13H39V16H36V13ZM27 27H30V30H27V27ZM18 33H21V36H18V33ZM9 27H12V30H9V27ZM24 0H27V3H24V0ZM33 3H36V6H33V3ZM3 3H6V6H3V3ZM12 0H15V3H12V0ZM0 13H3V16H0V13Z"
+                  fill="var(--animation-fill-color)"
+                />
+              </svg>
+            </button>
+            <!-- Кнопка Like — тег button, текст завёрнут в span для анимации заливки -->
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </article>
+        <!-- Карточка 7: 3 спринт: Когда опускаются руки -->
+        <article class="card">
+          <h3 class="card__title">3 спринт: Когда опускаются руки</h3>
+          <!-- Картинка — тег img, лежит прямо в article, без обёртки -->
+          <img
+            src="./images/bus.png"
+            class="card__image card__image_blur"
+            alt="Автобус"
+          />
+          <!-- Подпись — тег label, стоит в той же ячейке грида, что и картинка -->
+          <label class="card__label">&lt;lifes-style: none;&gt;</label>
+          <p>
+            Во время учёбы часто возникает чувство, когда не знаешь, за что
+            хвататься. Вроде и проектную пора сдавать, и задачи хочется
+            порешать, и в теории получше разобраться, и жизнь не забыть пожить.
+            В такие моменты очень нужна концентрация. Вспомните, откуда вы её
+            черпали.
+          </p>
+          <p>Место для ваших воспоминаний об окончании третьего спринта.</p>
+          <!-- Обёртка div для двух кнопок в строку -->
+          <div class="card__actions">
+            <!-- Кнопка с сердцем — тег button, внутри svg с контуром, ядром и телом -->
+            <button class="card__icon-button" type="button">
+              <svg
+                class="like-icon"
+                width="39"
+                height="36"
+                viewBox="0 0 39 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g class="heart">
+                  <path
+                    class="contour"
+                    d="M12 6H9V9H12V6ZM15 6H12V9H15V6ZM9 9H6V12H9V9ZM9 12H6V15H9V12ZM9 15H6V18H9V15ZM18 6H15V9H18V6ZM12 18H9V21H12V18ZM15 21H12V24H15V21ZM18 24H15V27H18V24ZM27 6H30V9H27V6ZM24 6H27V9H24V6ZM30 9H33V12H30V9ZM30 12H33V15H30V12ZM30 15H33V18H30V15ZM21 6H24V9H21V6ZM27 18H30V21H27V18ZM24 21H27V24H24V21ZM21 24H24V27H21V24ZM21 27H18V30H21V27ZM21 9H18V12H21V9Z"
+                    fill="var(--contour-color)"
+                  />
+                  <path
+                    class="core"
+                    d="M12 9H9V12H12V9ZM15 12H12V15H15V12ZM18 9H15V12H18V9ZM12 15H9V18H12V15ZM15 15H12V18H15V15ZM15 18H12V21H15V18ZM18 12H15V15H18V12ZM18 21H15V24H18V21ZM18 18H15V21H18V18ZM27 9H30V12H27V9ZM24 9H27V12H24V9ZM27 12H30V15H27V12ZM24 12H27V15H24V12ZM21 9H24V12H21V9ZM27 15H30V18H27V15ZM24 15H27V18H24V15ZM24 18H27V21H24V18ZM21 12H24V15H21V12ZM21 21H24V24H21V21ZM21 18H24V21H21V18ZM21 21H18V24H21V21ZM21 24H18V27H21V24Z"
+                    fill="none"
+                  />
+                  <path
+                    class="main-body"
+                    d="M18 15H15V18H18V15ZM21 15H24V18H21V15ZM21 15H18V18H21V15ZM21 12H18V15H21V12ZM21 18H18V21H21V18Z"
+                    fill="none"
+                  />
+                </g>
+                <path
+                  class="sparks"
+                  d="M36 13H39V16H36V13ZM27 27H30V30H27V27ZM18 33H21V36H18V33ZM9 27H12V30H9V27ZM24 0H27V3H24V0ZM33 3H36V6H33V3ZM3 3H6V6H3V3ZM12 0H15V3H12V0ZM0 13H3V16H0V13Z"
+                  fill="var(--animation-fill-color)"
+                />
+              </svg>
+            </button>
+            <!-- Кнопка Like — тег button, текст завёрнут в span для анимации заливки -->
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </article>
+        <!-- Карточка 8: «Сейчас я здесь» -->
+        <article class="card">
+          <h3 class="card__title">«Сейчас я здесь»</h3>
+          <!-- Картинка — тег img, лежит прямо в article, без обёртки -->
+          <img
+            src="./images/bus.png"
+            class="card__image card__image_sepia-rotate"
+            alt="Автобус"
+          />
+          <!-- Подпись — тег label, стоит в той же ячейке грида, что и картинка -->
+          <label class="card__label">&lt;experience&gt;</label>
+          <p>
+            Сейчас вы уже очень много знаете о вёрстке. Но это только начало.
+            Во-первых, впереди ещё много материала про «красотищу». Во-вторых, с
+            окончанием курса учёба не заканчивается. Вёрстка — это целый мир. И
+            этот мир постоянно меняется. Познать его полностью не получится, но
+            это тот случай, когда важен сам процесс познания. Ведь часто путь —
+            и есть результат.
+          </p>
+          <p>
+            Место, чтобы остановиться, подумать и написать, что вы чувствуете в
+            этой точке пути.
+          </p>
+          <!-- Обёртка div для двух кнопок в строку -->
+          <div class="card__actions">
+            <!-- Кнопка с сердцем — тег button, внутри svg с контуром, ядром и телом -->
+            <button class="card__icon-button" type="button">
+              <svg
+                class="like-icon"
+                width="39"
+                height="36"
+                viewBox="0 0 39 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g class="heart">
+                  <path
+                    class="contour"
+                    d="M12 6H9V9H12V6ZM15 6H12V9H15V6ZM9 9H6V12H9V9ZM9 12H6V15H9V12ZM9 15H6V18H9V15ZM18 6H15V9H18V6ZM12 18H9V21H12V18ZM15 21H12V24H15V21ZM18 24H15V27H18V24ZM27 6H30V9H27V6ZM24 6H27V9H24V6ZM30 9H33V12H30V9ZM30 12H33V15H30V12ZM30 15H33V18H30V15ZM21 6H24V9H21V6ZM27 18H30V21H27V18ZM24 21H27V24H24V21ZM21 24H24V27H21V24ZM21 27H18V30H21V27ZM21 9H18V12H21V9Z"
+                    fill="var(--contour-color)"
+                  />
+                  <path
+                    class="core"
+                    d="M12 9H9V12H12V9ZM15 12H12V15H15V12ZM18 9H15V12H18V9ZM12 15H9V18H12V15ZM15 15H12V18H15V15ZM15 18H12V21H15V18ZM18 12H15V15H18V12ZM18 21H15V24H18V21ZM18 18H15V21H18V18ZM27 9H30V12H27V9ZM24 9H27V12H24V9ZM27 12H30V15H27V12ZM24 12H27V15H24V12ZM21 9H24V12H21V9ZM27 15H30V18H27V15ZM24 15H27V18H24V15ZM24 18H27V21H24V18ZM21 12H24V15H21V12ZM21 21H24V24H21V21ZM21 18H24V21H21V18ZM21 21H18V24H21V21ZM21 24H18V27H21V24Z"
+                    fill="none"
+                  />
+                  <path
+                    class="main-body"
+                    d="M18 15H15V18H18V15ZM21 15H24V18H21V15ZM21 15H18V18H21V15ZM21 12H18V15H21V12ZM21 18H18V21H21V18Z"
+                    fill="none"
+                  />
+                </g>
+                <path
+                  class="sparks"
+                  d="M36 13H39V16H36V13ZM27 27H30V30H27V27ZM18 33H21V36H18V33ZM9 27H12V30H9V27ZM24 0H27V3H24V0ZM33 3H36V6H33V3ZM3 3H6V6H3V3ZM12 0H15V3H12V0ZM0 13H3V16H0V13Z"
+                  fill="var(--animation-fill-color)"
+                />
+              </svg>
+            </button>
+            <!-- Кнопка Like — тег button, текст завёрнут в span для анимации заливки -->
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </main>
+    <!-- Подвал — тег footer, внутри кнопка button с иконкой svg и текстом в span -->
+    <footer class="save__card__actions">
+      <button
+        class="button save__button"
+        type="button"
+        onclick="
+          document.getElementById('dialog').showModal();
+          return false;
+        "
+      >
+        <svg class="icon-floppy" width="20" height="20">
+          <use href="./svg/floppy.svg#floppy"></use>
+        </svg>
+        <span class="button__text">Сохранить на память</span>
+      </button>
+    </footer>
+    <!-- Модальное окно — нативный тег dialog, внутри div с иконкой и заголовком, затем кнопка -->
+    <dialog class="dialog" id="dialog">
+      <div class="dialog__text">
+        <svg class="icon-floppy" width="39" height="39">
+          <use href="./svg/floppy.svg#floppy"></use>
+        </svg>
+        <h2 class="dialog__title">Вставьте дискету, чтобы продолжить</h2>
+      </div>
+      <button
+        class="button dialog__button"
+        type="button"
+        onclick="
+          document.getElementById('dialog').close();
+          return false;
+        "
+      >
+        <span class="button__text">Ок</span>
+      </button>
+    </dialog>
+    <script src="./scripts/like.js"></script>
+  </body>
+</html>
